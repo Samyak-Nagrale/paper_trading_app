@@ -60,7 +60,10 @@ export default function Home() {
             </p>
             <dl className="mt-8 divide-y border-t">
               {openingAccount.map(({ label, value }) => (
-                <div key={label} className="flex justify-between py-4 last:pb-0">
+                <div
+                  key={label}
+                  className="flex justify-between py-4 last:pb-0"
+                >
                   <dt className="text-muted-foreground">{label}</dt>
                   <dd className="font-medium tabular-nums">{value}</dd>
                 </div>
@@ -87,10 +90,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section
-          id="about"
-          className="bg-secondary text-secondary-foreground"
-        >
+        <section id="about" className="bg-secondary text-secondary-foreground">
           <div className="mx-auto grid max-w-6xl gap-6 px-4 sm:px-6 py-16 md:grid-cols-[1fr_1.2fr] md:gap-12 md:py-24">
             <h2 className="text-3xl font-semibold tracking-tight">
               What is paper trading?
