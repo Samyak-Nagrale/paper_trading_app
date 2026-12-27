@@ -38,6 +38,9 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
   --brand: #04b488;
+  /* The brand green, darkened so small text on white is readable */
+  --gain: #047857;
+  --loss: #cf202f;
 }
 
 @theme inline {
@@ -82,6 +85,8 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
   --color-brand: var(--brand);
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
 }
 
 .dark {
@@ -117,6 +122,8 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
   --brand: #04b488;
+  --gain: #04b488;
+  --loss: #f25a5f;
 }
 
 @layer base {

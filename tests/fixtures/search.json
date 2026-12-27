@@ -1,0 +1,66 @@
+[
+  {
+    "id": "S0003051",
+    "commonName": "Tata Consultancy Services",
+    "mgIndustry": null,
+    "mgSector": null,
+    "stockType": "Equity",
+    "exchangeCodeBse": "532540",
+    "exchangeCodeNsi": "TCS",
+    "bseRic": "TCS.BO",
+    "nseRic": "TCS.NS",
+    "activeStockTrends": {
+      "shortTermTrends": "NA",
+      "longTermTrends": "NA",
+      "overallRating": "NA"
+    }
+  },
+  {
+    "id": "S0003022",
+    "commonName": "Tata Motors Passenger Vehicles Ltd",
+    "mgIndustry": null,
+    "mgSector": null,
+    "stockType": null,
+    "exchangeCodeBse": "500570",
+    "exchangeCodeNsi": "TMPV",
+    "bseRic": "TAMO.BO",
+    "nseRic": "TAMO.NS",
+    "activeStockTrends": {
+      "shortTermTrends": "NA",
+      "longTermTrends": "NA",
+      "overallRating": "NA"
+    }
+  },
+  {
+    "id": "E00437",
+    "commonName": "Tata Mutual Fund - Permitted",
+    "mgIndustry": null,
+    "mgSector": null,
+    "stockType": null,
+    "exchangeCodeBse": "590140",
+    "exchangeCodeNsi": null,
+    "bseRic": "TATG.BO",
+    "nseRic": "TATG.NS",
+    "activeStockTrends": {
+      "shortTermTrends": "NA",
+      "longTermTrends": "NA",
+      "overallRating": "NA"
+    }
+  },
+  {
+    "id": "E00068",
+    "commonName": "Tata Nifty Private Bank Etf",
+    "mgIndustry": null,
+    "mgSector": null,
+    "stockType": "Fund",
+    "exchangeCodeBse": "",
+    "exchangeCodeNsi": "NPBET",
+    "bseRic": "",
+    "nseRic": "TATF.NS",
+    "activeStockTrends": {
+      "shortTermTrends": "NA",
+      "longTermTrends": "NA",
+      "overallRating": "NA"
+    }
+  }
+]

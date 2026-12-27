@@ -27,29 +27,35 @@ model User {
   @@check(expression: sql`cash >= 0`, name: "users_cash_not_negative")
 }
 
+// One executed trade. Rows are only ever inserted, never updated.
 model Order {
-  id        Int       @id @default(autoincrement())
-  user      User      @relation(fields: [userId], references: [id])
-  userId    String
-  symbol    String
-  exchange  Exchange
-  side      OrderSide
-  quantity  Int
-  price     Decimal
-  createdAt DateTime  @default(now())
+  id             Int       @id @default(autoincrement())
+  user           User      @relation(fields: [userId], references: [id])
+  userId         String
+  // Sent by the client once per order ticket, so a repeated submit can't trade twice
+  idempotencyKey String
+  symbol         String
+  companyName    String
+  exchange       Exchange
+  side           OrderSide
+  quantity       Int
+  price          Decimal
+  createdAt      DateTime  @default(now())
 
   @@map("orders")
+  @@unique([userId, idempotencyKey])
   @@index([userId, createdAt])
   @@check(expression: sql`quantity > 0 AND price > 0`, name: "orders_values_positive")
 }
 
 model Holding {
-  user     User     @relation(fields: [userId], references: [id])
-  userId   String
-  symbol   String
-  exchange Exchange
-  quantity Int
-  avgPrice Decimal
+  user        User     @relation(fields: [userId], references: [id])
+  userId      String
+  symbol      String
+  companyName String
+  exchange    Exchange
+  quantity    Int
+  avgPrice    Decimal
 
   @@map("holdings")
   @@id([userId, exchange, symbol])

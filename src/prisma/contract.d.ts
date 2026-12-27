@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'3e4b9ea9cd622875d88e1e45bbab071220daa7bbf06fc67235f422f483f39347'>;
+  StorageHashBase<'b5655ebfd2fc9f653c5b4e0d4d17b70a34cc00e59013e3288b1b6c65c8bd9ae6'>;
 export type ExecutionHash =
   ExecutionHashBase<'3b1216c816bacc10c56a6853dcb0995393fdb7d80d2ecad4d2028dacef36977a'>;
 export type ProfileHash =
@@ -328,6 +328,7 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 export namespace Models {
   export type public_Holding = {
     avgPrice: FieldOutputTypes['public']['Holding']['avgPrice'];
+    companyName: FieldOutputTypes['public']['Holding']['companyName'];
     exchange: FieldOutputTypes['public']['Holding']['exchange'];
     quantity: FieldOutputTypes['public']['Holding']['quantity'];
     symbol: FieldOutputTypes['public']['Holding']['symbol'];
@@ -336,9 +337,11 @@ export namespace Models {
     readonly [RelationKeys]?: 'user';
   };
   export type public_Order = {
+    companyName: FieldOutputTypes['public']['Order']['companyName'];
     createdAt: FieldOutputTypes['public']['Order']['createdAt'];
     exchange: FieldOutputTypes['public']['Order']['exchange'];
     id: FieldOutputTypes['public']['Order']['id'];
+    idempotencyKey: FieldOutputTypes['public']['Order']['idempotencyKey'];
     price: FieldOutputTypes['public']['Order']['price'];
     quantity: FieldOutputTypes['public']['Order']['quantity'];
     side: FieldOutputTypes['public']['Order']['side'];
@@ -396,6 +399,12 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly companyName: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly exchange: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -448,6 +457,12 @@ type ContractBase = Omit<
             };
             readonly orders: {
               columns: {
+                readonly companyName: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly createdAt: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
@@ -470,6 +485,12 @@ type ContractBase = Omit<
                     readonly kind: 'function';
                     readonly expression: 'autoincrement()';
                   };
+                  readonly many: false;
+                };
+                readonly idempotencyKey: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
                   readonly many: false;
                 };
                 readonly price: {
@@ -504,7 +525,7 @@ type ContractBase = Omit<
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [];
+              uniques: readonly [{ readonly columns: readonly ['userId', 'idempotencyKey'] }];
               indexes: readonly [
                 {
                   readonly name: 'orders_userId_createdAt_idx_f726f04a';
@@ -635,6 +656,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
               };
+              readonly companyName: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly exchange: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -668,6 +693,7 @@ type ContractBase = Omit<
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly avgPrice: { readonly column: 'avgPrice' };
+                readonly companyName: { readonly column: 'companyName' };
                 readonly exchange: { readonly column: 'exchange' };
                 readonly quantity: { readonly column: 'quantity' };
                 readonly symbol: { readonly column: 'symbol' };
@@ -677,6 +703,10 @@ type ContractBase = Omit<
           };
           readonly Order: {
             readonly fields: {
+              readonly companyName: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly createdAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -692,6 +722,10 @@ type ContractBase = Omit<
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly idempotencyKey: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly price: {
                 readonly nullable: false;
@@ -729,9 +763,11 @@ type ContractBase = Omit<
               readonly table: 'orders';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly companyName: { readonly column: 'companyName' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly exchange: { readonly column: 'exchange' };
                 readonly id: { readonly column: 'id' };
+                readonly idempotencyKey: { readonly column: 'idempotencyKey' };
                 readonly price: { readonly column: 'price' };
                 readonly quantity: { readonly column: 'quantity' };
                 readonly side: { readonly column: 'side' };

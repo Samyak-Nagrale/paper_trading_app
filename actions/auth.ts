@@ -1,6 +1,7 @@
 "use server";
 
 import { currentUser } from "@clerk/nextjs/server";
+import { io } from "next/cache";
 import { db } from "@/src/prisma/db";
 
 export async function onBoardUser() {
@@ -17,6 +18,7 @@ export async function onBoardUser() {
     imageUrl: clerkUser.imageUrl,
   };
 
+  await io(); // see getUser in lib/auth.ts
   return db.orm.public.User.upsert({
     create: { id: clerkUser.id, ...details },
     update: details,

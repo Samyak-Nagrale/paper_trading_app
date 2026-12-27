@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PaperFolio
 
-## Getting Started
+Paper trading for Indian stocks. Every account starts with ₹10,00,000 of virtual
+money and trades NSE and BSE shares at real market prices. No order ever reaches
+an exchange.
 
-First, run the development server:
+Built with Next.js, Clerk, Prisma 8 on PostgreSQL, shadcn/ui and Recharts.
+Market data comes from [IndianAPI](https://indianapi.in/documentation/indian-stock-market).
+
+## Set up
+
+1. Install packages: `bun install`
+2. Create `.env`:
+
+   | Variable | What it is |
+   | --- | --- |
+   | `DATABASE_URL` | PostgreSQL connection string |
+   | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | Clerk keys |
+   | `NEXT_PUBLIC_CLERK_SIGN_IN_URL`, `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | `/sign-in`, `/sign-up` |
+   | `NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL`, `NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL` | `/home` |
+   | `INDIAN_API_STOCK_MARKET_KEY` | IndianAPI key. Only the server reads it |
+   | `INDIAN_API_BASE_URL` | Optional. Paid IndianAPI plans use their own address |
+
+3. Create the tables: `bun prisma db migrate`
+4. Start the app: `bun dev`
+
+## Where things are
+
+| Folder | What's in it |
+| --- | --- |
+| `lib/market` | Market data. `index.ts` is the way in, and `indian-api/` is the only code that knows about IndianAPI |
+| `lib/trading` | Trading rules, settling trades, and portfolio totals |
+| `actions` | Server actions for trading and profiles |
+| `app/(app)` | The pages behind login |
+
+To use another data source, write a `MarketDataProvider` (see
+`lib/market/types.ts`) and point `lib/market/index.ts` at it.
+
+## Checks
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun run test
+bun run typecheck
+bun run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The tests that settle trades need a real database, and are skipped without one.
+They delete data, so give them a throwaway database that has been migrated:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+TEST_DATABASE_URL=postgresql://... bun run test
+```

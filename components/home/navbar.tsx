@@ -69,6 +69,12 @@ export function Navbar() {
             </Link>
           </Show>
           <Show when={"signed-in"}>
+            <Link
+              href="/home"
+              className="rounded-lg px-2 py-2 sm:px-4 text-sm font-medium text-foreground/80 transition hover:bg-accent hover:text-accent-foreground"
+            >
+              Open app
+            </Link>
             <UserButton />
           </Show>
           <ModeToggle />
