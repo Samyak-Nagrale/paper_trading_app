@@ -1,0 +1,57 @@
+// use prisma-8
+enum Exchange {
+  @@type("pg/text@1")
+  NSE = "NSE"
+  BSE = "BSE"
+}
+
+enum OrderSide {
+  @@type("pg/text@1")
+  BUY  = "BUY"
+  SELL = "SELL"
+}
+
+model User {
+  id        String    @id
+  email     String    @unique
+  username  String?   @unique
+  name      String?
+  imageUrl  String?
+  cash      Decimal   @default(1000000)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @onCreate(now()) @onUpdate(now())
+  orders    Order[]
+  holdings  Holding[]
+
+  @@map("users")
+  @@check(expression: sql`cash >= 0`, name: "users_cash_not_negative")
+}
+
+model Order {
+  id        Int       @id @default(autoincrement())
+  user      User      @relation(fields: [userId], references: [id])
+  userId    String
+  symbol    String
+  exchange  Exchange
+  side      OrderSide
+  quantity  Int
+  price     Decimal
+  createdAt DateTime  @default(now())
+
+  @@map("orders")
+  @@index([userId, createdAt])
+  @@check(expression: sql`quantity > 0 AND price > 0`, name: "orders_values_positive")
+}
+
+model Holding {
+  user     User     @relation(fields: [userId], references: [id])
+  userId   String
+  symbol   String
+  exchange Exchange
+  quantity Int
+  avgPrice Decimal
+
+  @@map("holdings")
+  @@id([userId, exchange, symbol])
+  @@check(expression: sql`quantity > 0`, name: "holdings_quantity_positive")
+}
